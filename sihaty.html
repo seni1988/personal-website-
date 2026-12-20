@@ -64,6 +64,7 @@ th,td{padding:13px 14px;text-align:start;border-bottom:1px solid var(--line)}th{
 .content b{color:var(--lime);font-size:.92rem}
 .nutri{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px;font-size:.9rem;color:var(--muted)}
 .nutri span b{color:var(--text)}
+.call{display:inline-block;margin-top:12px;margin-inline-start:8px;background:var(--green);color:#04140a;font-weight:900;text-decoration:none;border-radius:999px;padding:7px 15px}.nocall{display:inline-block;margin-top:12px;margin-inline-start:8px;border:1px dashed var(--line);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:.88rem}
 footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(--green);font-weight:800;text-decoration:none}
 </style>
 </head>
@@ -141,7 +142,7 @@ en:{stats:[["18","brands & products"],["5","food categories"],["3","languages"],
 };
 function renderPro(){
 var p=PRO[lang];
-document.getElementById("stats").innerHTML=p.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+p.stats[0][0]=String(B.length);document.getElementById("stats").innerHTML=p.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
 var sorted=B.slice().sort(function(a,b){return b[3]-a[3]});
 var medals=["🥇","🥈","🥉"];
 document.getElementById("topTitle").textContent=p.top;document.getElementById("topSub").textContent=p.topSub;
@@ -175,6 +176,46 @@ var CONTENT={
 "Hamoud Boualem — Selecto / Slim":[["Énergie","≈42 kcal"],["Sucre","≈10.5 g"],["Protéines","0 g"],["Vitamines","presque aucune"]],
 "Bimo — Biscuits":[["Énergie","≈480 kcal"],["Sucre","≈28 g"],["Graisses","≈22 g"],["Fibres","faibles"]]};
 var CONTENT_T={ar:["السعر التقريبي","محتوى المنتج (لكل 100غ/مل تقريباً)","الأسعار تقريبية وتختلف حسب المحل والولاية والتاريخ."],fr:["Prix approximatif","Contenu du produit (pour 100 g/ml, approx.)","Prix approximatifs, variables selon magasin, wilaya et date."],en:["Approx. price","Product content (per 100 g/ml, approx.)","Prices are approximate and vary by shop, wilaya and date."]};
+
+var CONTACT={"Ifri":"+213 34 35 10 15","Ifruit (Ifri)":"+213 34 35 10 15","Huile d'olive — Ifri Olive / Kabylie":"+213 34 35 10 15","Guedila":"+213 33 62 18 22","Lalla Khedidja":"+213 23 56 38 02","Soummam — Yaourt nature":"+213 770 250 300","Danone Djurdjura — Activia":"+213 34 19 61 53","Candia (Tchin Lait)":"034 11 45 45","Rouiba (NCA)":"+213 21 81 11 51","Amor Benamor — Pâtes":"037 13 62 42","Amor Benamor — Tomate concentrée":"037 13 62 42","SIM — Semoule":"025 24 79 79","Hamoud Boualem — Selecto / Slim":"0560 99 90 90","Bimo — Biscuits":"023 57 01 04","Elio — Huile de table (Cevital)":"+213 23 56 38 02","Fleurial — Margarine (Cevital)":"+213 23 56 38 02","Skor — Sucre (Cevital)":"+213 23 56 38 02"};
+var CALL_T={ar:["📞 خدمة الزبائن","الرقم غير مؤكد — تحقق من الملصق"],fr:["📞 Service client","Numéro non vérifié — voir l'étiquette"],en:["📞 Customer service","Number not verified — check the label"]};
+B.push(
+["💧","Toudja","water",90,{ar:"مياه ومشروبات من بجاية منذ 1936. الماء خيار ممتاز، الغازي للمناسبات.",fr:"Eaux et boissons de Béjaïa depuis 1936. L'eau est excellente, le gazeux pour les occasions.",en:"Waters and drinks from Béjaïa since 1936. Water is excellent, soda for occasions."},["Béjaïa","1936"]],
+["💧","Mouzaïa","water",92,{ar:"ماء معدني من البليدة (مجموعة SIM)، خفيف ومناسب يومياً.",fr:"Eau minérale de Blida (Groupe SIM), légère, adaptée au quotidien.",en:"Mineral water from Blida (SIM Group), light, good for daily use."},["Blida","SIM"]],
+["💧","Saïda","water",92,{ar:"ماء معدني طبيعي من سعيدة، تمعدن متوازن.",fr:"Eau minérale naturelle de Saïda, minéralisation équilibrée.",en:"Natural mineral water from Saïda, balanced mineralisation."},["Saïda"]],
+["🫒","Elio — Huile de table (Cevital)","pantry",62,{ar:"زيت مائدة نباتي للطبخ اليومي. استعمله باعتدال وفضّل زيت الزيتون للسلطات.",fr:"Huile de table végétale pour la cuisine quotidienne. Avec modération, olive pour les salades.",en:"Vegetable table oil for daily cooking. Use moderately, olive oil for salads."},["Cevital","Cuisine"]],
+["🧈","Fleurial — Margarine (Cevital)","treat",38,{ar:"مارغرين للدهن والطبخ: دهون وسعرات عالية. كمية صغيرة فقط.",fr:"Margarine à tartiner et cuisiner : graisses et calories élevées. Petite quantité seulement.",en:"Margarine for spreading and cooking: high fats and calories. Small amounts only."},["Cevital","Graisses"]],
+["🍬","Skor — Sucre (Cevital)","treat",15,{ar:"سكر أبيض: طاقة فارغة. قلّل في الشاي والقهوة تدريجياً.",fr:"Sucre blanc : calories vides. Réduisez progressivement dans thé et café.",en:"White sugar: empty calories. Reduce gradually in tea and coffee."},["Cevital","Sucre"]],
+["🫒","Afia — Huile","pantry",64,{ar:"زيت نباتي معروف في الجزائر. الجودة حسب النوع، والكمية هي السر.",fr:"Huile végétale connue en Algérie. Qualité selon le type, la quantité fait la différence.",en:"Well-known vegetable oil in Algeria. Quality varies by type, quantity matters."},["Huile"]],
+["🧈","La Belle — Margarine","treat",36,{ar:"مارغرين جزائرية مشهورة للطبخ والحلويات. دهون عالية — باعتدال شديد.",fr:"Margarine algérienne célèbre pour cuisine et pâtisserie. Graisses élevées — grande modération.",en:"Famous Algerian margarine for cooking and pastry. High fats — strict moderation."},["Graisses"]],
+["🍫","Palmary — Maxon / Moment","treat",30,{ar:"شوكولاتة وبسكويت من بومرداس: سكر ودهون. متعة صغيرة أحياناً.",fr:"Chocolats et biscuits de Boumerdès : sucre et graisses. Petit plaisir parfois.",en:"Chocolate and biscuits from Boumerdès: sugar and fats. Small treat sometimes."},["Boumerdès","Chocolat"]],
+["🍪","Bifa — Biscuits","treat",30,{ar:"بسكويت وكيك جزائري متنوع: سكر ودهون، ليس وجبة خفيفة يومية.",fr:"Biscuits et cakes algériens variés : sucre et graisses, pas un snack quotidien.",en:"Varied Algerian biscuits and cakes: sugar and fats, not a daily snack."},["Biscuits"]],
+["🧃","Vitajus","juice",62,{ar:"عصائر ومشروبات فواكه من البليدة. راقب السكر ونسبة الفاكهة.",fr:"Jus et boissons aux fruits de Blida. Surveillez sucre et taux de fruit.",en:"Fruit juices and drinks from Blida. Watch sugar and fruit content."},["Blida","Jus"]],
+["🧃","Flash","juice",55,{ar:"مشروبات فواكه شعبية بأسعار صغيرة. غالباً سكر عالٍ وفاكهة قليلة.",fr:"Boissons aux fruits populaires à petit prix. Souvent beaucoup de sucre, peu de fruit.",en:"Popular low-price fruit drinks. Often high sugar, low fruit."},["Petit prix"]],
+["🥛","Hodna Lait","dairy",76,{ar:"حليب ومنتجات ألبان من المسيلة. البروتين والكالسيوم، اختر قليل السكر.",fr:"Lait et laitages de M'Sila. Protéines et calcium, choisissez peu sucré.",en:"Milk and dairy from M'Sila. Protein and calcium, choose low-sugar."},["M'Sila"]],
+["🧀","Trèfle / Président (Bel)","dairy",68,{ar:"أجبان مثلثات وقابلة للدهن: بروتين لكن ملح ودهون. قطعة واحدة تكفي.",fr:"Fromages en portions et à tartiner : protéines mais sel et graisses. Une portion suffit.",en:"Portion and spreadable cheeses: protein but salt and fats. One portion is enough."},["Fromage","Sel"]],
+["🌾","Mama — Couscous","pantry",72,{ar:"كسكس جزائري معروف من البليدة. الكامل بالألياف أفضل، مع خضار كثيرة.",fr:"Couscous algérien connu de Blida. Complet et fibreux si possible, avec beaucoup de légumes.",en:"Well-known Algerian couscous from Blida. Wholegrain if possible, with plenty of vegetables."},["Couscous","Blida"]],
+["🍶","Casbah — Vinaigre","pantry",85,{ar:"خل جزائري للسلطات والتتبيل: سعرات شبه معدومة ونكهة قوية.",fr:"Vinaigre algérien pour salades et marinades : presque zéro calorie, goût fort.",en:"Algerian vinegar for salads and marinades: almost zero calories, strong flavour."},["0 kcal","Salades"]]
+);
+Object.assign(PRICE,{"Toudja":"≈ 50 DZD / 1.5L","Mouzaïa":"≈ 50 DZD / 1.5L","Saïda":"≈ 50 DZD / 1.5L","Elio — Huile de table (Cevital)":"≈ 650 DZD / 5L","Fleurial — Margarine (Cevital)":"≈ 120 DZD / 500g","Skor — Sucre (Cevital)":"≈ 95 DZD / 1kg","Afia — Huile":"≈ 650 DZD / 5L","La Belle — Margarine":"≈ 110 DZD / 500g","Palmary — Maxon / Moment":"≈ 80 DZD / tablette","Bifa — Biscuits":"≈ 50 DZD / paquet","Vitajus":"≈ 140 DZD / 1L","Flash":"≈ 60 DZD / 1L","Hodna Lait":"≈ 130 DZD / 1L","Trèfle / Président (Bel)":"≈ 160 DZD / boîte","Mama — Couscous":"≈ 110 DZD / 1kg","Casbah — Vinaigre":"≈ 70 DZD / 1L"});
+Object.assign(LOGO,{"Toudja":["Toudja","#0e7fc4"],"Mouzaïa":["Mouzaïa","#159947"],"Saïda":["Saïda","#2563eb"],"Elio — Huile de table (Cevital)":["Elio","#d99a06"],"Fleurial — Margarine (Cevital)":["Fleurial","#eab308"],"Skor — Sucre (Cevital)":["Skor","#64748b"],"Afia — Huile":["Afia","#16a34a"],"La Belle — Margarine":["La Belle","#dc2626"],"Palmary — Maxon / Moment":["Palmary","#7c2d12"],"Bifa — Biscuits":["Bifa","#b45309"],"Vitajus":["Vitajus","#ea580c"],"Flash":["Flash","#db2777"],"Hodna Lait":["Hodna","#0284c7"],"Trèfle / Président (Bel)":["Trèfle","#16a34a"],"Mama — Couscous":["Mama","#b45309"],"Casbah — Vinaigre":["Casbah","#475569"]});
+Object.assign(CONTENT,{
+"Toudja":[["Énergie","0 kcal (eau)"],["Sucre","0 g (eau)"],["Minéraux","naturels"],["Soda","sucre élevé"]],
+"Mouzaïa":[["Énergie","0 kcal"],["Sucre","0 g"],["Minéraux","légers"],["Sodium","faible"]],
+"Saïda":[["Énergie","0 kcal"],["Sucre","0 g"],["Minéraux","équilibrés"],["Sodium","faible"]],
+"Elio — Huile de table (Cevital)":[["Énergie","≈884 kcal"],["Graisses","100 g"],["Sucre","0 g"],["Vitamine E","oui"]],
+"Fleurial — Margarine (Cevital)":[["Énergie","≈720 kcal"],["Graisses","≈80 g"],["Sel","≈0.5 g"],["Sucre","faible"]],
+"Skor — Sucre (Cevital)":[["Énergie","≈400 kcal"],["Sucre","100 g"],["Protéines","0 g"],["Vitamines","aucune"]],
+"Afia — Huile":[["Énergie","≈884 kcal"],["Graisses","100 g"],["Sucre","0 g"],["Vitamine E","oui"]],
+"La Belle — Margarine":[["Énergie","≈720 kcal"],["Graisses","≈80 g"],["Sel","≈0.5 g"],["Sucre","faible"]],
+"Palmary — Maxon / Moment":[["Énergie","≈540 kcal"],["Sucre","≈50 g"],["Graisses","≈32 g"],["Cacao","selon produit"]],
+"Bifa — Biscuits":[["Énergie","≈470 kcal"],["Sucre","≈27 g"],["Graisses","≈21 g"],["Fibres","faibles"]],
+"Vitajus":[["Énergie","≈46 kcal"],["Sucre","≈11 g"],["Fruit","à vérifier"],["Fibres","faibles"]],
+"Flash":[["Énergie","≈44 kcal"],["Sucre","≈11 g"],["Fruit","faible"],["Arômes","oui"]],
+"Hodna Lait":[["Énergie","≈64 kcal"],["Protéines","≈3.2 g"],["Sucre (lactose)","≈4.8 g"],["Calcium","≈115 mg"]],
+"Trèfle / Président (Bel)":[["Énergie","≈250 kcal"],["Protéines","≈10 g"],["Graisses","≈22 g"],["Sel","élevé"]],
+"Mama — Couscous":[["Énergie","≈360 kcal"],["Protéines","≈11 g"],["Glucides","≈73 g"],["Fibres","≈4 g"]],
+"Casbah — Vinaigre":[["Énergie","≈20 kcal"],["Sucre","≈0.5 g"],["Acidité","vinaigre"],["Sel","faible"]]});
 var lang="ar",cat="all",q="";
 function render(){
 var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
@@ -190,7 +231,7 @@ document.getElementById("brandsSub").textContent=t.brandsSub+" "+CONTENT_T[lang]
 document.getElementById("grid").innerHTML=list.map(function(b){
 var cls=b[3]>=75?"hi":b[3]>=50?"mid":"lo";
 var lg=LOGO[b[1]]||[b[1],"#159947"];var ct=CONTENT_T[lang];
-return '<div class="card"><div class="top"><span class="logoBadge" style="background:'+lg[1]+'">'+lg[0]+'</span><span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div><span class="price">💰 '+ct[0]+': '+(PRICE[b[1]]||"—")+'</span></div><div class="content"><b>🧾 '+ct[1]+'</b><div class="nutri">'+(CONTENT[b[1]]||[]).map(function(n){return '<span>'+n[0]+': <b>'+n[1]+'</b></span>'}).join("")+'</div></div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
+return '<div class="card"><div class="top"><span class="logoBadge" style="background:'+lg[1]+'">'+lg[0]+'</span><span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div><span class="price">💰 '+ct[0]+': '+(PRICE[b[1]]||"—")+'</span>'+(CONTACT[b[1]]?'<a class="call" href="tel:'+CONTACT[b[1]].replace(/[^+0-9]/g,"")+'">'+CALL_T[lang][0]+' '+CONTACT[b[1]]+'</a>':'<span class="nocall">📞 '+CALL_T[lang][1]+'</span>')+'</div><div class="content"><b>🧾 '+ct[1]+'</b><div class="nutri">'+(CONTENT[b[1]]||[]).map(function(n){return '<span>'+n[0]+': <b>'+n[1]+'</b></span>'}).join("")+'</div></div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
 }).join("")||'<p class="sub">—</p>';
 document.getElementById("marketTitle").innerHTML='📊 '+t.market;
 document.getElementById("marketSub").textContent=t.marketSub;
