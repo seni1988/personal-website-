@@ -67,6 +67,13 @@ th,td{padding:13px 14px;text-align:start;border-bottom:1px solid var(--line)}th{
 .nutri span b{color:var(--text)}
 .call{display:inline-block;margin-top:12px;margin-inline-start:8px;background:var(--green);color:#04140a;font-weight:900;text-decoration:none;border-radius:999px;padding:7px 15px}.nocall{display:inline-block;margin-top:12px;margin-inline-start:8px;border:1px dashed var(--line);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:.88rem}
 
+.brandChips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.brandChip{font:inherit;font-weight:800;cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 15px;display:inline-flex;align-items:center;gap:8px}
+.brandChip .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #ffffff55}
+.brandChip .cnt{background:rgba(46,230,107,.16);color:var(--lime);border-radius:999px;padding:1px 9px;font-size:.85rem}
+.brandChip.on{background:var(--green);color:#04140a;border-color:var(--green)}
+.brandChip.on .cnt{background:#04140a33;color:#04140a}
+#resultCount{color:var(--lime);font-weight:800;margin:10px 0 0}
 .cmpBtn{display:inline-block;margin-top:12px;margin-inline-start:8px;background:transparent;border:2px solid var(--lime);color:var(--lime);font:inherit;font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer}
 .cmpBtn.on{background:var(--lime);color:#10240a}
 #cmpBar{position:fixed;bottom:16px;inset-inline:16px;z-index:50;background:linear-gradient(135deg,#14532d,#166534);border:1px solid var(--lime);border-radius:20px;padding:14px 18px;display:none;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(0,0,0,.5)}
@@ -96,6 +103,10 @@ footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(-
 <input id="search" type="search">
 <span id="chips"></span>
 </div>
+<h2 id="brandListTitle"></h2>
+<p class="sub" id="brandListSub"></p>
+<div class="brandChips" id="brandChips"></div>
+<p id="resultCount"></p>
 <h2 id="brandsTitle"></h2>
 <p class="sub" id="brandsSub"></p>
 <div class="grid" id="grid"></div>
@@ -260,7 +271,12 @@ var name=btn.getAttribute("data-name");
 if(CMP.has(name))CMP.delete(name);else{if(CMP.size>=3){alert(CMP_T[lang][2]);return;}CMP.add(name);}
 render();
 });
-var lang="ar",cat="all",q="";
+var lang="ar",cat="all",q="",brand="all";
+var BRAND_T={ar:{title:"🏷️ العلامات التجارية",sub:"اختر علامة لترى منتجاتها فقط — اضغط «كل العلامات» للرجوع إلى الكل.",all:"كل العلامات",results:"منتج معروض"},fr:{title:"🏷️ Marques",sub:"Choisissez une marque pour voir uniquement ses produits — touchez « Toutes les marques » pour tout réafficher.",all:"Toutes les marques",results:"produits affichés"},en:{title:"🏷️ Brands",sub:"Choose a brand to see only its products — tap \u201cAll brands\u201d to show everything again.",all:"All brands",results:"products shown"}};
+var BRAND_OVERRIDE={"Ifruit (Ifri)":"Ifri","Huile d'olive \u2014 Ifri Olive / Kabylie":"Ifri","Dattes Deglet Nour \u2014 Biskra":"Deglet Nour (Biskra)","Miel naturel \u2014 Kabylie":"Miel de Kabylie"};
+function brandOf(name){if(BRAND_OVERRIDE[name])return BRAND_OVERRIDE[name];var b=name.split(" \u2014 ")[0];return b.replace(/\s*\([^)]*\)\s*$/,"").trim();}
+var BRANDS=[];(function(){var seen={};B.forEach(function(b){var br=brandOf(b[1]);if(!seen[br]){seen[br]={name:br,count:0,color:(LOGO[b[1]]||[br,"#159947"])[1]};BRANDS.push(seen[br]);}seen[br].count++;});BRANDS.sort(function(a,b){return a.name.localeCompare(b.name,"fr");});})();
+function escH(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 function render(){
 var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
 document.getElementById("h1").innerHTML=t.h1;document.getElementById("tagline").textContent=t.tag;
@@ -269,7 +285,14 @@ var s=document.getElementById("search");s.placeholder=t.search;
 var chips='<button class="chip'+(cat==="all"?" on":"")+'" data-cat="all">'+t.all+'</button>';
 for(var k in CATS){chips+='<button class="chip'+(cat===k?" on":"")+'" data-cat="'+k+'">'+CATS[k][lang]+'</button>';}
 document.getElementById("chips").innerHTML=chips;
-var list=B.filter(function(b){return (cat==="all"||b[2]===cat)&&(q===""||b[1].toLowerCase().indexOf(q)>-1||b[4][lang].toLowerCase().indexOf(q)>-1);});
+var list=B.filter(function(b){return (brand==="all"||brandOf(b[1])===brand)&&(cat==="all"||b[2]===cat)&&(q===""||b[1].toLowerCase().indexOf(q)>-1||b[4][lang].toLowerCase().indexOf(q)>-1);});
+var bt=BRAND_T[lang];
+document.getElementById("brandListTitle").textContent=bt.title;
+document.getElementById("brandListSub").textContent=bt.sub;
+var bhtml='<button type="button" class="brandChip'+(brand==="all"?" on":"")+'" data-bi="-1">🌿 '+bt.all+' <span class="cnt">'+B.length+'</span></button>';
+BRANDS.forEach(function(br,i){bhtml+='<button type="button" class="brandChip'+(brand===br.name?" on":"")+'" data-bi="'+i+'"><span class="dot" style="background:'+br.color+'"></span>'+escH(br.name)+' <span class="cnt">'+br.count+'</span></button>';});
+document.getElementById("brandChips").innerHTML=bhtml;
+document.getElementById("resultCount").textContent=(brand==="all"?"":brand+" · ")+list.length+" / "+B.length+" "+bt.results;
 document.getElementById("brandsTitle").innerHTML='🌿 '+t.brands;
 document.getElementById("brandsSub").textContent=t.brandsSub+" "+CONTENT_T[lang][2];
 document.getElementById("grid").innerHTML=list.map(function(b){
@@ -286,7 +309,9 @@ document.getElementById("howGrid").innerHTML=HOW[lang].map(function(h){return '<
 document.getElementById("note").innerHTML=t.note;
 document.getElementById("foot").textContent=t.foot;
 var btns=document.querySelectorAll(".langs button");for(var i=0;i<btns.length;i++){btns[i].className=btns[i].getAttribute("data-lang")===lang?"on":"";}
-renderPro();cmpBar();var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
+renderPro();cmpBar();
+var bcs=document.querySelectorAll(".brandChip");for(var m=0;m<bcs.length;m++){(function(c){c.onclick=function(){var i=parseInt(c.getAttribute("data-bi"),10);brand=i<0?"all":BRANDS[i].name;render();document.getElementById("brandsTitle").scrollIntoView({behavior:"smooth",block:"start"});};})(bcs[m]);}
+var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
 }
 var lb=document.querySelectorAll(".langs button");for(var i=0;i<lb.length;i++){(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");render();};})(lb[i]);}
 document.getElementById("search").oninput=function(){q=this.value.toLowerCase();render();};
