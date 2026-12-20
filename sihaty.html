@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتي Sihaty — Healthy food in Algeria</title>
+<meta name="description" content="Sihaty صحتي — Algerian healthy food brands and products in Arabic, French and English, with characteristics and market analysis.">
+<style>
+:root{--bg:#07140d;--card:#0e2417;--line:#1d4530;--green:#2ee66b;--lime:#b6f09c;--gold:#ffcc44;--text:#eef7ee;--muted:#a9c4ae;--red:#ff7a6b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(850px 480px at 85% -10%,rgba(46,230,107,.25),transparent 60%),radial-gradient(650px 400px at -10% 35%,rgba(255,204,68,.14),transparent 60%),linear-gradient(180deg,#07140d,#0a1f12 55%,#07140d)}
+main{max-width:1020px;margin:0 auto;padding:22px 16px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:1.7rem;font-weight:900}.logo span{color:var(--green)}
+.langs button{font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 16px;margin-inline-start:6px}
+.langs button.on{background:var(--green);color:#04140a;border-color:var(--green)}
+.hero{text-align:center;padding:48px 0 26px}
+.leaf{font-size:4.2rem;line-height:1;animation:floaty 4s ease-in-out infinite;display:inline-block}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+h1{font-size:clamp(2.6rem,9vw,4.4rem);margin:.25em 0 .1em;line-height:1.1}h1 .g{color:var(--green)}h1 .y{color:var(--gold)}
+.tag{color:var(--muted);font-size:1.18rem;max-width:680px;margin:0 auto}
+.badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:22px 0}
+.badge{border:1px solid var(--line);background:rgba(14,36,23,.9);border-radius:999px;padding:7px 14px;color:var(--muted);font-size:.92rem}.badge b{color:var(--green)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.controls input{flex:1 1 240px;font:inherit;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--text)}
+.chip{font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 16px}
+.chip.on{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+h2{font-size:1.65rem;margin:44px 0 6px}h2 .g{color:var(--green)}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,rgba(22,58,38,.95),rgba(12,34,22,.95));border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-5px);border-color:var(--green)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .icon{font-size:2.1rem;line-height:1}
+.score{font-weight:900;border-radius:999px;padding:5px 12px;font-size:.9rem;white-space:nowrap}
+.score.hi{background:var(--green);color:#04140a}.score.mid{background:var(--gold);color:#2a1d00}.score.lo{background:var(--red);color:#2a0700}
+.card h3{margin:.45em 0 .1em;font-size:1.28rem}
+.cat{color:var(--green);font-weight:800;font-size:.9rem}
+.card p{color:var(--muted);margin:.45em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag2{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.82rem;color:var(--lime)}
+.bar{height:10px;background:#07140d;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:999px}
+.note{border:1px dashed var(--gold);border-radius:18px;padding:18px 20px;color:var(--muted);margin-top:34px}
+.note b{color:var(--gold)}
+ul{padding-inline-start:1.3em}li{margin:.5em 0;color:var(--muted)}li b{color:var(--text)}
+footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(--green);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+<nav>
+<div class="logo">🌿 صحتي <span>Sihaty</span></div>
+<div class="langs">
+<button data-lang="ar" class="on">العربية</button><button data-lang="fr">Français</button><button data-lang="en">English</button>
+</div>
+</nav>
+<header class="hero">
+<span class="leaf">🌿</span>
+<h1 id="h1"></h1>
+<p class="tag" id="tagline"></p>
+<div class="badges" id="badges"></div>
+</header>
+<div class="controls">
+<input id="search" type="search">
+<span id="chips"></span>
+</div>
+<h2 id="brandsTitle"></h2>
+<p class="sub" id="brandsSub"></p>
+<div class="grid" id="grid"></div>
+<h2 id="marketTitle"></h2>
+<p class="sub" id="marketSub"></p>
+<div class="card"><ul id="marketList"></ul></div>
+<h2 id="howTitle"></h2>
+<p class="sub" id="howSub"></p>
+<div class="grid" id="howGrid"></div>
+<div class="note" id="note"></div>
+<footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿</footer>
+</main>
+<script>
+var T={
+ar:{dir:"rtl",h1:'أكل صحي في <span class="g">الجزائر</span>،<br>بدون <span class="y">حيرة</span>.',tag:"صحتي يساعدك تختار العلامات والمنتجات الغذائية الصحية في السوق الجزائري — بخصائص واضحة ونقاط صحية بسيطة، بالعربية والفرنسية والإنجليزية.",badges:["🇩🇿 <b>علامات جزائرية</b>","🌿 <b>نقاط صحية /100</b>","🔍 <b>خصائص كل منتج</b>","🗣️ <b>3 لغات</b>"],search:"ابحث عن علامة أو منتج…",all:"الكل",brands:"العلامات والمنتجات",brandsSub:"نقاط صحتي تقدير تحريري حسب نوع المنتج وخصائصه — تحقق دائماً من الملصق.",market:"تحليل السوق الجزائري",marketSub:"كيف يبدو سوق الغذاء الصحي في الجزائر؟",how:"كيف تختار الصحي؟",howSub:"قواعد بسيطة عند الشراء من المحل أو السوق.",note:"<b>تنبيه صادق:</b> صحتي دليل إرشادي، ليس طبيباً. النقاط تقديرية حسب فئة المنتج، والتركيبة تختلف بين المنتجات. اقرأ الملصق دائماً: السكر، الملح، الدهون، والمكونات.",foot:"صنع في الجزائر، بحب",score:"نقطة صحتي"},
+fr:{dir:"ltr",h1:'Manger sain en <span class="g">Algérie</span>,<br>sans <span class="y">se tromper</span>.',tag:"Sihaty vous aide à choisir les marques et produits alimentaires sains du marché algérien — caractéristiques claires et score santé simple, en arabe, français et anglais.",badges:["🇩🇿 <b>Marques algériennes</b>","🌿 <b>Score santé /100</b>","🔍 <b>Caractéristiques</b>","🗣️ <b>3 langues</b>"],search:"Chercher une marque ou un produit…",all:"Tout",brands:"Marques et produits",brandsSub:"Le score Sihaty est une estimation éditoriale selon la catégorie — vérifiez toujours l'étiquette.",market:"Analyse du marché algérien",marketSub:"À quoi ressemble le marché de l'alimentation saine en Algérie ?",how:"Comment choisir sain ?",howSub:"Des règles simples au magasin ou au souk.",note:"<b>Note honnête :</b> Sihaty est un guide, pas un médecin. Les scores sont estimés par catégorie et les recettes varient. Lisez toujours l'étiquette : sucre, sel, graisses, ingrédients.",foot:"Fait en Algérie, avec amour",score:"Score Sihaty"},
+en:{dir:"ltr",h1:'Healthy food in <span class="g">Algeria</span>,<br>without the <span class="y">guesswork</span>.',tag:"Sihaty helps you choose healthy food brands and products in the Algerian market — clear characteristics and a simple health score, in Arabic, French and English.",badges:["🇩🇿 <b>Algerian brands</b>","🌿 <b>Health score /100</b>","🔍 <b>Product characteristics</b>","🗣️ <b>3 languages</b>"],search:"Search a brand or product…",all:"All",brands:"Brands & products",brandsSub:"The Sihaty score is an editorial estimate by product category — always check the label.",market:"Algerian market analysis",marketSub:"What does Algeria's healthy-food market look like?",how:"How to choose healthy",howSub:"Simple rules at the shop or the souk.",note:"<b>Honest note:</b> Sihaty is a guide, not a doctor. Scores are category estimates and recipes differ between products. Always read the label: sugar, salt, fats, ingredients.",foot:"Made in Algeria, with love",score:"Sihaty score"}
+};
+var CATS={water:{ar:"مياه",fr:"Eaux",en:"Water"},dairy:{ar:"ألبان",fr:"Laitiers",en:"Dairy"},juice:{ar:"عصائر",fr:"Jus",en:"Juices"},pantry:{ar:"مواد أساسية",fr:"Épicerie",en:"Pantry"},treat:{ar:"حلويات ومشروبات",fr:"Plaisirs",en:"Treats"}};
+var B=[
+["💧","Ifri","water",96,{ar:"ماء معدني طبيعي من جبال القبائل، غني بالمعادن، بدون سكر أو سعرات.",fr:"Eau minérale naturelle des montagnes de Kabylie, riche en minéraux, sans sucre ni calories.",en:"Natural mineral water from the Kabylie mountains, mineral-rich, no sugar or calories."},["0 sucre","Minéraux","Béjaïa"]],
+["💧","Guedila","water",94,{ar:"ماء معدني طبيعي من بسكرة، تمعدن متوسط، خيار يومي ممتاز.",fr:"Eau minérale naturelle de Biskra, minéralisation moyenne, excellent choix quotidien.",en:"Natural mineral water from Biskra, medium mineralisation, great daily choice."},["0 sucre","Biskra"]],
+["💧","Lalla Khedidja","water",94,{ar:"ماء معدني طبيعي من تيزي وزو (سيفيتال)، نقي وخفيف.",fr:"Eau minérale naturelle de Tizi Ouzou (Cevital), pure et légère.",en:"Natural mineral water from Tizi Ouzou (Cevital), pure and light."},["0 sucre","Tizi Ouzou"]],
+["🥛","Soummam — Yaourt nature","dairy",88,{ar:"زبادي طبيعي غني بالبروتين والكالسيوم. اختر الطبيعي بدون سكر مضاف.",fr:"Yaourt nature riche en protéines et calcium. Choisissez le nature, sans sucre ajouté.",en:"Natural yogurt rich in protein and calcium. Choose plain, no added sugar."},["Protéines","Calcium","Akbou"]],
+["🥛","Danone Djurdjura — Activia","dairy",80,{ar:"زبادي بالخمائر الحية، مفيد للهضم. انتبه لنسخ الفواكه المحلاة.",fr:"Yaourt aux ferments vivants, bon pour la digestion. Attention aux versions sucrées.",en:"Live-culture yogurt, good for digestion. Watch sweetened fruit versions."},["Ferments vivants"]],
+["🥛","Candia (Tchin Lait)","dairy",78,{ar:"حليب يوفر البروتين والكالسيوم. نصف الدسم خيار أخف للبالغين.",fr:"Lait source de protéines et calcium. Le demi-écrémé est plus léger pour les adultes.",en:"Milk providing protein and calcium. Semi-skimmed is lighter for adults."},["Calcium","Protéines"]],
+["🧀","Ramdy","dairy",72,{ar:"أجبان ومنتجات ألبان من بجاية. لذيذة لكن مالحة — باعتدال.",fr:"Fromages et laitages de Béjaïa. Savoureux mais salés — avec modération.",en:"Cheeses and dairy from Béjaïa. Tasty but salty — in moderation."},["Sel: modération"]],
+["🧃","Ifruit (Ifri)","juice",74,{ar:"مشروب عصير فواكه بدون مواد حافظة أو ألوان اصطناعية. تحقق من نسبة الفاكهة والسكر.",fr:"Boisson au jus de fruits sans conservateurs ni colorants artificiels. Vérifiez fruit et sucre.",en:"Fruit-juice drink with no preservatives or artificial colours. Check fruit % and sugar."},["Sans conservateurs"]],
+["🧃","Rouiba (NCA)","juice",68,{ar:"عصائر فواكه رائدة في السوق. النسخ 100% عصير أفضل من المشروبات المحلاة.",fr:"Jus de fruits leader du marché. Les 100% jus valent mieux que les boissons sucrées.",en:"Market-leading fruit juices. 100% juice versions beat sweetened drinks."},["Leader jus","Vérifier sucre"]],
+["🧃","N'Gaous","juice",66,{ar:"عصائر ومصبرات من نقاوس، معروفة بالمشمش. السكر هو النقطة التي تراقبها.",fr:"Jus et conserves de N'Gaous, connus pour l'abricot. Surveillez le sucre.",en:"Juices and preserves from N'Gaous, known for apricot. Watch the sugar."},["Abricot"]],
+["🫒","Huile d'olive — Ifri Olive / Kabylie","pantry",92,{ar:"زيت زيتون بكر من القبائل: دهون صحية ومضادات أكسدة. ملعقة أو اثنتان يومياً تكفي.",fr:"Huile d'olive vierge de Kabylie : bonnes graisses et antioxydants. 1–2 cuillères par jour suffisent.",en:"Virgin olive oil from Kabylie: healthy fats and antioxidants. 1–2 spoons a day is enough."},["Bonnes graisses","Kabylie"]],
+["🌴","Dattes Deglet Nour — Biskra","pantry",90,{ar:"تمر دقلة نور: ألياف وبوتاسيوم وطاقة طبيعية. حلو طبيعياً — 3 إلى 5 حبات كافية.",fr:"Dattes Deglet Nour : fibres, potassium, énergie naturelle. Naturellement sucrées — 3 à 5 suffisent.",en:"Deglet Nour dates: fibre, potassium, natural energy. Naturally sweet — 3 to 5 is enough."},["Fibres","Biskra"]],
+["🍯","Miel naturel — Kabylie","pantry",82,{ar:"عسل طبيعي: مضادات أكسدة وطاقة سريعة. يبقى سكراً — ملعقة صغيرة تكفي.",fr:"Miel naturel : antioxydants et énergie rapide. Reste un sucre — une cuillère suffit.",en:"Natural honey: antioxidants and quick energy. Still sugar — one spoon is enough."},["Naturel","Modération"]],
+["🍝","Amor Benamor — Pâtes","pantry",70,{ar:"معكرونة من القمح الصلب، طاقة وبروتين نباتي. الكاملة أفضل، والكمية مهمة.",fr:"Pâtes de blé dur, énergie et protéines végétales. Complètes si possible, portion raisonnable.",en:"Durum-wheat pasta, energy and plant protein. Wholegrain if possible, sensible portion."},["Blé dur"]],
+["🌾","SIM — Semoule","pantry",72,{ar:"سميد للكسكس والخبز. الكسكس الكامل بالألياف خيار أفضل من الأبيض.",fr:"Semoule pour couscous et pain. Le couscous complet, plus fibreux, vaut mieux que le blanc.",en:"Semolina for couscous and bread. Wholegrain couscous beats white for fibre."},["Couscous"]],
+["🍅","Amor Benamor — Tomate concentrée","pantry",76,{ar:"طماطم مركزة غنية بالليكوبين. راقب الملح المضاف في الصلصات الجاهزة.",fr:"Tomate concentrée riche en lycopène. Surveillez le sel des sauces prêtes.",en:"Tomato concentrate rich in lycopene. Watch salt in ready sauces."},["Lycopène"]],
+["🥤","Hamoud Boualem — Selecto / Slim","treat",28,{ar:"مشروب غازي جزائري محبوب، لكنه سكر وسعرات فارغة. للمناسبات فقط.",fr:"Soda algérien adoré, mais sucre et calories vides. Pour les occasions seulement.",en:"Beloved Algerian soda, but sugar and empty calories. For occasions only."},["Sucre élevé","Occasion"]],
+["🍪","Bimo — Biscuits","treat",32,{ar:"بسكويت وحلويات للوجبات الخفيفة: سكر ودهون. قطعة صغيرة أحياناً، لا عادة يومية.",fr:"Biscuits et douceurs : sucre et graisses. Un petit plaisir parfois, pas une habitude.",en:"Biscuits and sweets: sugar and fats. A small treat sometimes, not a daily habit."},["Sucre","Graisses"]]
+];
+var MARKET={
+ar:["<b>عمالقة محليون:</b> سيفيتال، إفري، صومام، رويبة، بن عمر وSIM يسيطرون على الزيت والماء والألبان والعصير والمعكرونة والسميد.","<b>المحل الصغير هو الملك:</b> البقالات والأسواق الأسبوعية تبيع أكثر من المتاجر الكبرى في أغلب الولايات.","<b>الوعي الصحي يكبر:</b> الشباب يبحثون عن منتجات طبيعية، بدون مواد حافظة، وبسكر أقل.","<b>الماء أولاً:</b> عشرات علامات المياه المعدنية تتنافس — التمعدن يختلف، فاختر حسب ذوقك وحاجتك.","<b>فرصة صحتي:</b> لا يوجد دليل جزائري بسيط بثلاث لغات يقارن المنتجات الصحية — هذا هو مكاننا."],
+fr:["<b>Géants locaux :</b> Cevital, Ifri, Soummam, Rouiba, Benamor et SIM dominent huile, eau, laitages, jus, pâtes et semoule.","<b>L'épicerie est reine :</b> les petits magasins et souks hebdomadaires vendent plus que les grandes surfaces dans la plupart des wilayas.","<b>La conscience santé grandit :</b> les jeunes cherchent du naturel, sans conservateurs, moins sucré.","<b>L'eau d'abord :</b> des dizaines de marques d'eau minérale se concurrencent — la minéralisation varie, choisissez selon votre besoin.","<b>L'opportunité Sihaty :</b> aucun guide algérien simple, en 3 langues, ne compare les produits sains — c'est notre place."],
+en:["<b>Local giants:</b> Cevital, Ifri, Soummam, Rouiba, Benamor and SIM dominate oil, water, dairy, juice, pasta and semolina.","<b>The small shop is king:</b> neighbourhood grocers and weekly souks outsell big supermarkets in most wilayas.","<b>Health awareness is rising:</b> young shoppers look for natural, preservative-free, lower-sugar products.","<b>Water first:</b> dozens of mineral-water brands compete — mineralisation differs, so choose for your needs.","<b>The Sihaty opportunity:</b> no simple trilingual Algerian guide compares healthy products — that is our place."]};
+var HOW={
+ar:[["💧","الماء قبل العصير","العطش؟ ماء معدني. العصير حتى الطبيعي فيه سكر الفاكهة."],["🏷️","اقرأ الملصق","السكر والملح والدهون لكل 100غ — قارن بين علامتين قبل الشراء."],["🥛","طبيعي أفضل","زبادي طبيعي + تمر أو عسل في البيت، أفضل من المحلى جاهزاً."],["🌴","الحلو الطبيعي","التمر والفواكه تحل محل الحلويات في أغلب الأيام."],["🧂","انتبه للملح","الأجبان والصلصات والمصبرات مالحة — وازن بقية اليوم."],["🛒","السوق الأسبوعي","خضار وفواكه الموسم من السوق: أرخص، أطزج، وأصح."]],
+fr:[["💧","L'eau avant le jus","Soif ? Eau minérale. Même naturel, le jus contient le sucre du fruit."],["🏷️","Lisez l'étiquette","Sucre, sel, graisses pour 100 g — comparez deux marques avant d'acheter."],["🥛","Naturel d'abord","Yaourt nature + dattes ou miel maison vaut mieux que le sucré prêt."],["🌴","Douceur naturelle","Dattes et fruits remplacent les bonbons la plupart des jours."],["🧂","Attention au sel","Fromages, sauces et conserves sont salés — équilibrez le reste de la journée."],["🛒","Le souk hebdomadaire","Fruits et légumes de saison au marché : moins chers, plus frais, plus sains."]],
+en:[["💧","Water before juice","Thirsty? Mineral water. Even natural juice carries fruit sugar."],["🏷️","Read the label","Sugar, salt and fats per 100 g — compare two brands before buying."],["🥛","Plain is better","Plain yogurt + dates or honey at home beats ready-sweetened."],["🌴","Natural sweetness","Dates and fruit replace sweets on most days."],["🧂","Watch the salt","Cheeses, sauces and preserves are salty — balance the rest of the day."],["🛒","The weekly souk","Seasonal fruit and vegetables at the market: cheaper, fresher, healthier."]]};
+var lang="ar",cat="all",q="";
+function render(){
+var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+document.getElementById("h1").innerHTML=t.h1;document.getElementById("tagline").textContent=t.tag;
+document.getElementById("badges").innerHTML=t.badges.map(function(b){return '<span class="badge">'+b+'</span>'}).join("");
+var s=document.getElementById("search");s.placeholder=t.search;
+var chips='<button class="chip'+(cat==="all"?" on":"")+'" data-cat="all">'+t.all+'</button>';
+for(var k in CATS){chips+='<button class="chip'+(cat===k?" on":"")+'" data-cat="'+k+'">'+CATS[k][lang]+'</button>';}
+document.getElementById("chips").innerHTML=chips;
+var list=B.filter(function(b){return (cat==="all"||b[2]===cat)&&(q===""||b[1].toLowerCase().indexOf(q)>-1||b[4][lang].toLowerCase().indexOf(q)>-1);});
+document.getElementById("brandsTitle").innerHTML='🌿 '+t.brands;
+document.getElementById("brandsSub").textContent=t.brandsSub;
+document.getElementById("grid").innerHTML=list.map(function(b){
+var cls=b[3]>=75?"hi":b[3]>=50?"mid":"lo";
+return '<div class="card"><div class="top"><span class="icon">'+b[0]+'</span><span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
+}).join("")||'<p class="sub">—</p>';
+document.getElementById("marketTitle").innerHTML='📊 '+t.market;
+document.getElementById("marketSub").textContent=t.marketSub;
+document.getElementById("marketList").innerHTML=MARKET[lang].map(function(m){return "<li>"+m+"</li>"}).join("");
+document.getElementById("howTitle").innerHTML='✅ '+t.how;
+document.getElementById("howSub").textContent=t.howSub;
+document.getElementById("howGrid").innerHTML=HOW[lang].map(function(h){return '<div class="card"><div class="icon">'+h[0]+'</div><h3>'+h[1]+'</h3><p>'+h[2]+'</p></div>'}).join("");
+document.getElementById("note").innerHTML=t.note;
+document.getElementById("foot").textContent=t.foot;
+var btns=document.querySelectorAll(".langs button");for(var i=0;i<btns.length;i++){btns[i].className=btns[i].getAttribute("data-lang")===lang?"on":"";}
+var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
+}
+var lb=document.querySelectorAll(".langs button");for(var i=0;i<lb.length;i++){(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");render();};})(lb[i]);}
+document.getElementById("search").oninput=function(){q=this.value.toLowerCase();render();};
+render();
+</script>
+</body>
+</html>
