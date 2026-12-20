@@ -44,6 +44,19 @@ h2{font-size:1.65rem;margin:44px 0 6px}h2 .g{color:var(--green)}
 .note{border:1px dashed var(--gold);border-radius:18px;padding:18px 20px;color:var(--muted);margin-top:34px}
 .note b{color:var(--gold)}
 ul{padding-inline-start:1.3em}li{margin:.5em 0;color:var(--muted)}li b{color:var(--text)}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(7,20,13,.92);backdrop-filter:blur(10px);padding:14px 6px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0 6px}
+.stat{background:linear-gradient(160deg,rgba(22,58,38,.95),rgba(12,34,22,.95));border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--green);line-height:1.1}.stat span{color:var(--muted);font-size:.92rem}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.medal{font-size:2.4rem}
+table{width:100%;border-collapse:collapse;background:rgba(14,36,23,.9);border-radius:18px;overflow:hidden}
+th,td{padding:13px 14px;text-align:start;border-bottom:1px solid var(--line)}th{color:var(--green);font-size:.92rem}td{color:var(--muted)}td:first-child{color:var(--text);font-weight:700}
+.faq{border:1px solid var(--line);border-radius:18px;margin:10px 0;background:rgba(14,36,23,.9);overflow:hidden}
+.faq button{width:100%;text-align:start;font:inherit;font-weight:800;cursor:pointer;background:none;border:0;color:var(--text);padding:17px 20px}
+.faq .a{display:none;padding:0 20px 17px;color:var(--muted)}.faq.open .a{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(--green);font-weight:800;text-decoration:none}
 </style>
 </head>
@@ -60,7 +73,7 @@ footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(-
 <span class="leaf">🌿</span>
 <h1 id="h1"></h1>
 <p class="tag" id="tagline"></p>
-<div class="badges" id="badges"></div>
+<div class="badges" id="badges"></div><div class="stats" id="stats"></div>
 </header>
 <div class="controls">
 <input id="search" type="search">
@@ -69,13 +82,13 @@ footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(-
 <h2 id="brandsTitle"></h2>
 <p class="sub" id="brandsSub"></p>
 <div class="grid" id="grid"></div>
-<h2 id="marketTitle"></h2>
+<h2 id="topTitle"></h2><p class="sub" id="topSub"></p><div class="podium" id="podium"></div><h2 id="tableTitle"></h2><p class="sub" id="tableSub"></p><div style="overflow-x:auto"><table id="cmp"></table></div><h2 id="marketTitle"></h2>
 <p class="sub" id="marketSub"></p>
 <div class="card"><ul id="marketList"></ul></div>
 <h2 id="howTitle"></h2>
 <p class="sub" id="howSub"></p>
 <div class="grid" id="howGrid"></div>
-<div class="note" id="note"></div>
+<h2 id="faqTitle"></h2><div id="faq"></div><div class="note" id="note"></div>
 <footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿</footer>
 </main>
 <script>
@@ -113,6 +126,25 @@ var HOW={
 ar:[["💧","الماء قبل العصير","العطش؟ ماء معدني. العصير حتى الطبيعي فيه سكر الفاكهة."],["🏷️","اقرأ الملصق","السكر والملح والدهون لكل 100غ — قارن بين علامتين قبل الشراء."],["🥛","طبيعي أفضل","زبادي طبيعي + تمر أو عسل في البيت، أفضل من المحلى جاهزاً."],["🌴","الحلو الطبيعي","التمر والفواكه تحل محل الحلويات في أغلب الأيام."],["🧂","انتبه للملح","الأجبان والصلصات والمصبرات مالحة — وازن بقية اليوم."],["🛒","السوق الأسبوعي","خضار وفواكه الموسم من السوق: أرخص، أطزج، وأصح."]],
 fr:[["💧","L'eau avant le jus","Soif ? Eau minérale. Même naturel, le jus contient le sucre du fruit."],["🏷️","Lisez l'étiquette","Sucre, sel, graisses pour 100 g — comparez deux marques avant d'acheter."],["🥛","Naturel d'abord","Yaourt nature + dattes ou miel maison vaut mieux que le sucré prêt."],["🌴","Douceur naturelle","Dattes et fruits remplacent les bonbons la plupart des jours."],["🧂","Attention au sel","Fromages, sauces et conserves sont salés — équilibrez le reste de la journée."],["🛒","Le souk hebdomadaire","Fruits et légumes de saison au marché : moins chers, plus frais, plus sains."]],
 en:[["💧","Water before juice","Thirsty? Mineral water. Even natural juice carries fruit sugar."],["🏷️","Read the label","Sugar, salt and fats per 100 g — compare two brands before buying."],["🥛","Plain is better","Plain yogurt + dates or honey at home beats ready-sweetened."],["🌴","Natural sweetness","Dates and fruit replace sweets on most days."],["🧂","Watch the salt","Cheeses, sauces and preserves are salty — balance the rest of the day."],["🛒","The weekly souk","Seasonal fruit and vegetables at the market: cheaper, fresher, healthier."]]};
+
+var PRO={
+ar:{stats:[["18","علامة ومنتج"],["5","فئات غذائية"],["3","لغات"],["100","نقطة صحية قصوى"]],top:"🏆 أفضل اختيارات صحتي",topSub:"أعلى النقاط في كل فئة — ابدأ من هنا.",table:"📋 جدول المقارنة السريع",tableSub:"كل العلامات مرتبة من الأصح إلى الأقل صحة.",cols:["العلامة","الفئة","النقطة","الحكم"],verdict:function(x){return x>=85?"ممتاز — يومي":x>=65?"جيد — بوعي":x>=45?"أحياناً":"للمناسبات"},faq:"❓ أسئلة شائعة",faqs:[["هل النقاط دقيقة طبياً؟","لا. هي تقدير تحريري حسب فئة المنتج وخصائصه العامة. الملصق على المنتج هو الحقيقة دائماً."],["لماذا المشروبات الغازية منخفضة؟","لأنها سكر وسعرات فارغة بدون قيمة غذائية تقريباً، مهما كانت محبوبة."],["هل العصير الطبيعي صحي؟","أفضل من الغازي، لكنه يحتوي سكر الفاكهة بدون أليافها. الفاكهة الكاملة أفضل."],["كيف أضيف علامة؟","أرسل اسم العلامة وصورة الملصق، وسنضيفها بخصائصها في التحديث القادم."]]},
+fr:{stats:[["18","marques et produits"],["5","catégories"],["3","langues"],["100","score santé max"]],top:"🏆 Meilleurs choix Sihaty",topSub:"Les meilleurs scores par catégorie — commencez ici.",table:"📋 Comparaison rapide",tableSub:"Toutes les marques, de la plus saine à la moins saine.",cols:["Marque","Catégorie","Score","Verdict"],verdict:function(x){return x>=85?"Excellent — quotidien":x>=65?"Bon — avec conscience":x>=45?"Parfois":"Occasions"},faq:"❓ Questions fréquentes",faqs:[["Les scores sont-ils médicaux ?","Non. Estimation éditoriale par catégorie. L'étiquette du produit reste la vérité."],["Pourquoi les sodas sont-ils bas ?","Sucre et calories vides, presque aucune valeur nutritionnelle, même adorés."],["Le jus naturel est-il sain ?","Mieux que le soda, mais sucre du fruit sans ses fibres. Le fruit entier vaut mieux."],["Comment ajouter une marque ?","Envoyez le nom et une photo de l'étiquette, nous l'ajouterons avec ses caractéristiques."]]},
+en:{stats:[["18","brands & products"],["5","food categories"],["3","languages"],["100","max health score"]],top:"🏆 Sihaty top picks",topSub:"Highest scores in each category — start here.",table:"📋 Quick comparison",tableSub:"Every brand ranked from healthiest to least healthy.",cols:["Brand","Category","Score","Verdict"],verdict:function(x){return x>=85?"Excellent — daily":x>=65?"Good — mindfully":x>=45?"Sometimes":"Occasions only"},faq:"❓ Frequently asked",faqs:[["Are the scores medical?","No. They are editorial estimates by category. The product label is always the truth."],["Why are sodas so low?","Sugar and empty calories with almost no nutrition, however beloved they are."],["Is natural juice healthy?","Better than soda, but it has fruit sugar without the fibre. Whole fruit is better."],["How do I add a brand?","Send the brand name and a photo of its label, and we will add it with its characteristics."]]}
+};
+function renderPro(){
+var p=PRO[lang];
+document.getElementById("stats").innerHTML=p.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+var sorted=B.slice().sort(function(a,b){return b[3]-a[3]});
+var medals=["🥇","🥈","🥉"];
+document.getElementById("topTitle").textContent=p.top;document.getElementById("topSub").textContent=p.topSub;
+document.getElementById("podium").innerHTML=sorted.slice(0,3).map(function(b,i){return '<div class="card"><div class="medal">'+medals[i]+'</div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+' · '+b[3]+'/100</div><p>'+b[4][lang]+'</p></div>'}).join("");
+document.getElementById("tableTitle").textContent=p.table;document.getElementById("tableSub").textContent=p.tableSub;
+document.getElementById("cmp").innerHTML="<tr>"+p.cols.map(function(c){return "<th>"+c+"</th>"}).join("")+"</tr>"+sorted.map(function(b){return "<tr><td>"+b[0]+" "+b[1]+"</td><td>"+CATS[b[2]][lang]+"</td><td><b>"+b[3]+"</b>/100</td><td>"+p.verdict(b[3])+"</td></tr>"}).join("");
+document.getElementById("faqTitle").textContent=p.faq;
+document.getElementById("faq").innerHTML=p.faqs.map(function(f){return '<div class="faq"><button type="button">'+f[0]+'</button><div class="a">'+f[1]+'</div></div>'}).join("");
+var fs=document.querySelectorAll(".faq button");for(var i=0;i<fs.length;i++){(function(b){b.onclick=function(){b.parentNode.className=b.parentNode.className==="faq open"?"faq":"faq open";};})(fs[i]);}
+}
 var lang="ar",cat="all",q="";
 function render(){
 var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
@@ -138,7 +170,7 @@ document.getElementById("howGrid").innerHTML=HOW[lang].map(function(h){return '<
 document.getElementById("note").innerHTML=t.note;
 document.getElementById("foot").textContent=t.foot;
 var btns=document.querySelectorAll(".langs button");for(var i=0;i<btns.length;i++){btns[i].className=btns[i].getAttribute("data-lang")===lang?"on":"";}
-var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
+renderPro();var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
 }
 var lb=document.querySelectorAll(".langs button");for(var i=0;i<lb.length;i++){(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");render();};})(lb[i]);}
 document.getElementById("search").oninput=function(){q=this.value.toLowerCase();render();};
