@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seni1988.github.io/personal-website-/sitemap.xml
