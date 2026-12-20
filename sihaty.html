@@ -57,6 +57,13 @@ th,td{padding:13px 14px;text-align:start;border-bottom:1px solid var(--line)}th{
 .faq button{width:100%;text-align:start;font:inherit;font-weight:800;cursor:pointer;background:none;border:0;color:var(--text);padding:17px 20px}
 .faq .a{display:none;padding:0 20px 17px;color:var(--muted)}.faq.open .a{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+
+.logoBadge{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:16px;font-weight:900;font-size:1.05rem;color:#fff;padding:0 10px;box-shadow:0 8px 20px rgba(0,0,0,.35);letter-spacing:.02em}
+.price{display:inline-block;margin-top:12px;background:var(--gold);color:#2a1d00;font-weight:900;border-radius:999px;padding:6px 14px}
+.content{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.content b{color:var(--lime);font-size:.92rem}
+.nutri{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px;font-size:.9rem;color:var(--muted)}
+.nutri span b{color:var(--text)}
 footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(--green);font-weight:800;text-decoration:none}
 </style>
 </head>
@@ -145,6 +152,29 @@ document.getElementById("faqTitle").textContent=p.faq;
 document.getElementById("faq").innerHTML=p.faqs.map(function(f){return '<div class="faq"><button type="button">'+f[0]+'</button><div class="a">'+f[1]+'</div></div>'}).join("");
 var fs=document.querySelectorAll(".faq button");for(var i=0;i<fs.length;i++){(function(b){b.onclick=function(){b.parentNode.className=b.parentNode.className==="faq open"?"faq":"faq open";};})(fs[i]);}
 }
+
+var PRICE={"Ifri":"≈ 60 DZD / 1.5L","Guedila":"≈ 50 DZD / 1.5L","Lalla Khedidja":"≈ 60 DZD / 1.5L","Soummam — Yaourt nature":"≈ 35 DZD / pot","Danone Djurdjura — Activia":"≈ 45 DZD / pot","Candia (Tchin Lait)":"≈ 140 DZD / 1L","Ramdy":"≈ 180 DZD / pièce","Ifruit (Ifri)":"≈ 160 DZD / 1L","Rouiba (NCA)":"≈ 180 DZD / 1L","N'Gaous":"≈ 150 DZD / 1L","Huile d'olive — Ifri Olive / Kabylie":"≈ 1 200 DZD / 1L","Dattes Deglet Nour — Biskra":"≈ 800 DZD / 1kg","Miel naturel — Kabylie":"≈ 3 500 DZD / 1kg","Amor Benamor — Pâtes":"≈ 90 DZD / 500g","SIM — Semoule":"≈ 80 DZD / 1kg","Amor Benamor — Tomate concentrée":"≈ 120 DZD / 400g","Hamoud Boualem — Selecto / Slim":"≈ 90 DZD / 1L","Bimo — Biscuits":"≈ 50 DZD / paquet"};
+var LOGO={"Ifri":["IFRI","#0e7fc4"],"Guedila":["Guedila","#159947"],"Lalla Khedidja":["LK","#7a4fd0"],"Soummam — Yaourt nature":["Soummam","#d63a2f"],"Danone Djurdjura — Activia":["Activia","#1a9e4b"],"Candia (Tchin Lait)":["Candia","#e63329"],"Ramdy":["Ramdy","#f28c13"],"Ifruit (Ifri)":["ifruit","#ff8a00"],"Rouiba (NCA)":["Rouiba","#e94f1d"],"N'Gaous":["N'Gaous","#c2185b"],"Huile d'olive — Ifri Olive / Kabylie":["Olive","#5a7d1a"],"Dattes Deglet Nour — Biskra":["Deglet","#8a5a19"],"Miel naturel — Kabylie":["Miel","#d99a06"],"Amor Benamor — Pâtes":["Benamor","#b03a2e"],"SIM — Semoule":["SIM","#2563eb"],"Amor Benamor — Tomate concentrée":["Benamor","#c0392b"],"Hamoud Boualem — Selecto / Slim":["Hamoud","#0f766e"],"Bimo — Biscuits":["Bimo","#7c2d12"]};
+var CONTENT={
+"Ifri":[["Énergie","0 kcal"],["Sucre","0 g"],["Sodium","faible"],["Minéraux","Ca, Mg"]],
+"Guedila":[["Énergie","0 kcal"],["Sucre","0 g"],["Minéralisation","moyenne"],["Sodium","faible"]],
+"Lalla Khedidja":[["Énergie","0 kcal"],["Sucre","0 g"],["Minéraux","naturels"],["Sodium","faible"]],
+"Soummam — Yaourt nature":[["Énergie","≈60 kcal"],["Protéines","≈3.5 g"],["Sucre","≈4.5 g"],["Calcium","≈120 mg"]],
+"Danone Djurdjura — Activia":[["Énergie","≈70 kcal"],["Protéines","≈3.5 g"],["Sucre","≈8 g"],["Ferments","vivants"]],
+"Candia (Tchin Lait)":[["Énergie","≈64 kcal"],["Protéines","≈3.2 g"],["Sucre (lactose)","≈4.8 g"],["Calcium","≈115 mg"]],
+"Ramdy":[["Énergie","≈300 kcal"],["Protéines","≈18 g"],["Graisses","≈24 g"],["Sel","élevé"]],
+"Ifruit (Ifri)":[["Énergie","≈45 kcal"],["Sucre","≈10 g"],["Conservateurs","aucun"],["Colorants art.","aucun"]],
+"Rouiba (NCA)":[["Énergie","≈48 kcal"],["Sucre","≈11 g"],["Fruit","selon version"],["Fibres","faibles"]],
+"N'Gaous":[["Énergie","≈50 kcal"],["Sucre","≈12 g"],["Fruit","abricot"],["Fibres","faibles"]],
+"Huile d'olive — Ifri Olive / Kabylie":[["Énergie","≈884 kcal"],["Bonnes graisses","≈73 g mono"],["Sucre","0 g"],["Antioxydants","polyphénols"]],
+"Dattes Deglet Nour — Biskra":[["Énergie","≈282 kcal"],["Sucre naturel","≈63 g"],["Fibres","≈8 g"],["Potassium","≈656 mg"]],
+"Miel naturel — Kabylie":[["Énergie","≈304 kcal"],["Sucre naturel","≈82 g"],["Protéines","≈0.3 g"],["Antioxydants","oui"]],
+"Amor Benamor — Pâtes":[["Énergie","≈350 kcal"],["Protéines","≈12 g"],["Glucides","≈70 g"],["Fibres","≈3 g"]],
+"SIM — Semoule":[["Énergie","≈360 kcal"],["Protéines","≈11 g"],["Glucides","≈73 g"],["Fibres","≈4 g"]],
+"Amor Benamor — Tomate concentrée":[["Énergie","≈82 kcal"],["Sucre","≈12 g"],["Lycopène","élevé"],["Sel","à vérifier"]],
+"Hamoud Boualem — Selecto / Slim":[["Énergie","≈42 kcal"],["Sucre","≈10.5 g"],["Protéines","0 g"],["Vitamines","presque aucune"]],
+"Bimo — Biscuits":[["Énergie","≈480 kcal"],["Sucre","≈28 g"],["Graisses","≈22 g"],["Fibres","faibles"]]};
+var CONTENT_T={ar:["السعر التقريبي","محتوى المنتج (لكل 100غ/مل تقريباً)","الأسعار تقريبية وتختلف حسب المحل والولاية والتاريخ."],fr:["Prix approximatif","Contenu du produit (pour 100 g/ml, approx.)","Prix approximatifs, variables selon magasin, wilaya et date."],en:["Approx. price","Product content (per 100 g/ml, approx.)","Prices are approximate and vary by shop, wilaya and date."]};
 var lang="ar",cat="all",q="";
 function render(){
 var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
@@ -156,10 +186,11 @@ for(var k in CATS){chips+='<button class="chip'+(cat===k?" on":"")+'" data-cat="
 document.getElementById("chips").innerHTML=chips;
 var list=B.filter(function(b){return (cat==="all"||b[2]===cat)&&(q===""||b[1].toLowerCase().indexOf(q)>-1||b[4][lang].toLowerCase().indexOf(q)>-1);});
 document.getElementById("brandsTitle").innerHTML='🌿 '+t.brands;
-document.getElementById("brandsSub").textContent=t.brandsSub;
+document.getElementById("brandsSub").textContent=t.brandsSub+" "+CONTENT_T[lang][2];
 document.getElementById("grid").innerHTML=list.map(function(b){
 var cls=b[3]>=75?"hi":b[3]>=50?"mid":"lo";
-return '<div class="card"><div class="top"><span class="icon">'+b[0]+'</span><span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
+var lg=LOGO[b[1]]||[b[1],"#159947"];var ct=CONTENT_T[lang];
+return '<div class="card"><div class="top"><span class="logoBadge" style="background:'+lg[1]+'">'+lg[0]+'</span><span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div><span class="price">💰 '+ct[0]+': '+(PRICE[b[1]]||"—")+'</span></div><div class="content"><b>🧾 '+ct[1]+'</b><div class="nutri">'+(CONTENT[b[1]]||[]).map(function(n){return '<span>'+n[0]+': <b>'+n[1]+'</b></span>'}).join("")+'</div></div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
 }).join("")||'<p class="sub">—</p>';
 document.getElementById("marketTitle").innerHTML='📊 '+t.market;
 document.getElementById("marketSub").textContent=t.marketSub;
